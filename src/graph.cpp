@@ -26,8 +26,6 @@ double Graph::next_probs() {
 }
 
 void Graph::build_graph(const std::vector<std::vector<uint32_t>> &topology) {
-    Edge e{};
-
     for (uint32_t from = 0; from < topology.size(); ++from) {
         for (auto& to : topology[from]) {
             Edge e{edge_id_, to, Graph::next_probs()};

@@ -12,14 +12,11 @@ struct Edge {
 
 class Graph {
     std::vector<std::vector<Edge>> adj_;
-    std::vector<uint32_t> targets_;
-    uint32_t start_;
     uint32_t edge_id_ = 0;
     uint32_t vertex_;
     std::mt19937 prob_gen_;
 public:
-    Graph(std::ifstream& in, const uint32_t start, const std::vector<uint32_t> &targets) :
-    targets_(targets), start_(start) {
+    Graph(std::ifstream& in) {
         uint32_t insert_vertex;
         in >> insert_vertex;
         vertex_ = insert_vertex;
@@ -27,9 +24,8 @@ public:
 
         read(in);
     }
-    Graph(const std::vector<std::vector<uint32_t>> &topology, const uint32_t start,
-        const std::vector<uint32_t> &targets, uint32_t seed) :
-     start_(start), targets_(targets), prob_gen_(seed + 2) {
+    Graph(const std::vector<std::vector<uint32_t>> &topology, uint32_t seed) :
+     prob_gen_(seed + 2), vertex_(topology.size()) {
 
         adj_.resize(topology.size());
         build_graph(topology);
@@ -44,7 +40,7 @@ private:
     void add_edge(uint32_t from, uint32_t to, double p_e);
 
     //методы инициализации конструктора получающего на вход граф
-    void build_graph(const std::vector<std::vector<uint32_t>>& topology);
+    void build_graph(const std::vector<std::vector<uint32_t>> &topology);
     double next_probs();
 };
 

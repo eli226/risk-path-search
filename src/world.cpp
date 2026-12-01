@@ -3,6 +3,8 @@
 #include <stdexcept>
 
 bool World::find(uint32_t id) {
+    if (id >= checked_.size()) throw std::invalid_argument("Wrong ID");
+
     if (checked_[id]) return true;
     return false;
 }

@@ -14,14 +14,14 @@ class World {
     std::vector<bool> checked_;
     uint32_t budget_;
     uint32_t count_;
-    std::mt19937 seed;
+    std::mt19937 seed__;
 public:
-    World(const Graph& graph, uint32_t budget) : budget_(budget) {
+    World(const Graph& graph, uint32_t budget, uint32_t seed) : budget_(budget), seed__(seed + 3) {
         const uint32_t edge_count = graph.GetEdgeCount();
         checked_.resize(edge_count);
         edges_state_.resize(edge_count);
 
-        std::mt19937 gen(seed);
+        std::mt19937 gen(seed__);
         std::uniform_real_distribution<double> dist(0.0, 1.0);
         //нужно пройти по всему графу и для каждого ребра сгенерировать ON или OFF
         for (uint32_t i = 0; i < graph.GetGraphSize(); ++i) {
