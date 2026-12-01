@@ -1,3 +1,4 @@
 # CLion
 .idea/
-cmake-build-*/data/out.txt
+cmake-build-*/
+data/out.txt

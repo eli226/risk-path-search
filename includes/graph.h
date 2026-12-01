@@ -17,15 +17,19 @@ class Graph {
     std::mt19937 prob_gen_;
 public:
     Graph(std::ifstream& in) {
-        uint32_t insert_vertex;
-        in >> insert_vertex;
-        vertex_ = insert_vertex;
-        adj_.resize(insert_vertex);
+        if (in.is_open()) {
+            uint32_t insert_vertex;
 
-        read(in);
+            if (in >> insert_vertex && insert_vertex > 0) {
+                vertex_ = insert_vertex;
+                adj_.resize(insert_vertex);
+                read(in);
+            } else throw std::invalid_argument("in returned void argument");
+        }
+        else throw std::runtime_error("File don't open");
     }
     Graph(const std::vector<std::vector<uint32_t>> &topology, uint32_t seed) :
-     prob_gen_(seed + 2), vertex_(topology.size()) {
+     vertex_(topology.size()), prob_gen_(seed + 2) {
 
         adj_.resize(topology.size());
         build_graph(topology);
