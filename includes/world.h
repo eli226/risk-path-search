@@ -3,6 +3,7 @@
 #include <vector>
 #include <random>
 #include "graph.h"
+#include "seeds/seeds.h"
 
 enum class EdgeState {
     ON,
@@ -13,32 +14,23 @@ class World {
     std::vector<EdgeState> edges_state_;
     std::vector<bool> checked_;
     uint32_t budget_;
-    uint32_t count_;
-    std::mt19937 seed__;
+    std::mt19937 gen_;
 public:
-    World(const Graph& graph, uint32_t budget, uint32_t seed) : budget_(budget), seed__(seed + 3) {
+    World(const Graph& graph, uint32_t budget, uint32_t seed) : budget_(budget) {
         const uint32_t edge_count = graph.GetEdgeCount();
         checked_.resize(edge_count);
         edges_state_.resize(edge_count);
 
-        std::mt19937 gen(seed__);
-        std::uniform_real_distribution<double> dist(0.0, 1.0);
-        //нужно пройти по всему графу и для каждого ребра сгенерировать ON или OFF
-        for (uint32_t i = 0; i < graph.GetGraphSize(); ++i) {
-            for (const Edge& e : graph.neighbors(i)) {
-                double r = dist(gen);
-                if (r < e.p) {
-                    edges_state_[e.id] = EdgeState::ON;
-                } else {
-                    edges_state_[e.id] = EdgeState::OFF;
-                }
-            }
-        }
+        std::seed_seq ss {seed, kWorld};
+        gen_.seed(ss);
+        distribute_states(graph);
     }
 
     bool find(uint32_t id);
     EdgeState check(uint32_t id);
 
+private:
+    void distribute_states(const Graph& graph);
 };
 
 #endif //UNTITLED3_WORLD_H

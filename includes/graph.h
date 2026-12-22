@@ -3,6 +3,7 @@
 #include <vector>
 #include <fstream>
 #include <random>
+#include "seeds/seeds.h"
 
 struct Edge {
     uint32_t id;
@@ -16,11 +17,14 @@ class Graph {
     uint32_t vertex_;
     std::mt19937 prob_gen_;
 public:
-    Graph(std::ifstream& in) {
+    Graph(std::ifstream& in, uint32_t seed)  {
         if (in.is_open()) {
             uint32_t insert_vertex;
 
             if (in >> insert_vertex && insert_vertex > 0) {
+                std::seed_seq ss {seed, kProbs};
+                prob_gen_.seed(ss);
+
                 vertex_ = insert_vertex;
                 adj_.resize(insert_vertex);
                 read(in);
@@ -29,7 +33,9 @@ public:
         else throw std::runtime_error("File don't open");
     }
     Graph(const std::vector<std::vector<uint32_t>> &topology, uint32_t seed) :
-     vertex_(topology.size()), prob_gen_(seed + 2) {
+     vertex_(topology.size()){
+        std::seed_seq ss {seed, kProbs};
+        prob_gen_.seed(ss);
 
         adj_.resize(topology.size());
         build_graph(topology);

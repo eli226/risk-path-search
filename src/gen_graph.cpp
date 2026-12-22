@@ -15,7 +15,8 @@ void genGraph::distribution_by_layers() {
         layers_[i].push_back(i);
     }
 
-    std::mt19937 gen(seed_);
+    std::seed_seq ss{seed_, kLayers};
+    std::mt19937 gen(ss);
     std::uniform_int_distribution<uint32_t> dist(0, layer_count_ - 1);
     for (uint32_t j = layer_count_; j < vertex_; ++j) {
         uint32_t layer = dist(gen);

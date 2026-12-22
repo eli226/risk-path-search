@@ -4,6 +4,7 @@
 #include <random>
 #include <stdexcept>
 #include <cstdint>
+#include "seeds/seeds.h"
 
 class genGraph {
     uint32_t vertex_;
@@ -15,13 +16,14 @@ class genGraph {
     std::vector<std::vector<uint32_t>> layers_;
 public:
     genGraph(uint32_t vertex, uint32_t layer_count, uint32_t seed, double q) :
-    vertex_(vertex), layer_count_(layer_count), seed_(seed),
-    coin_gen_(seed + 1), q_(q) {
+    vertex_(vertex), layer_count_(layer_count), seed_(seed), q_(q) {
         if (vertex < layer_count)
             throw std::logic_error("the number of vertices should be >= more than the number of layers");
         if (q_ < 0 || q_ > 1)
             throw std::invalid_argument("q should be 0 <= q <= 1");
 
+        std::seed_seq ss{seed, kEdges};
+        coin_gen_.seed(ss);
         graph_.resize(vertex);
         layers_.resize(layer_count);
     }

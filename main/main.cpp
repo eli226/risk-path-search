@@ -17,7 +17,7 @@ int main() {
         if(in.is_open() && out.is_open()) {
             genGraph graph(10, 5, 42, 0.5);
             Graph obj(graph.generation(),  42);
-            Graph obj_in(in);
+            Graph obj_in(in, 42);
             World world(obj, B, 42);
 
         }
